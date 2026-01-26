@@ -38,7 +38,6 @@ public class AuthenticationFilter extends AbstractGatewayFilterFactory<Authentic
             }
 
             String authHeader = request.getHeaders().getFirst(HttpHeaders.AUTHORIZATION);
-            
             if (authHeader == null || !authHeader.startsWith("Bearer ")) {
                 return onError(exchange, "Invalid authorization header", HttpStatus.UNAUTHORIZED);
             }
@@ -67,10 +66,13 @@ public class AuthenticationFilter extends AbstractGatewayFilterFactory<Authentic
 
     private boolean isAuthEndpoint(ServerHttpRequest request) {
         String path = request.getURI().getPath();
-        return path.contains("/api/auth/") || 
-               path.contains("/swagger-ui") || 
-               path.contains("/v3/api-docs") ||
-               path.contains("/actuator/");
+
+        return path.startsWith("/api/auth")
+                || path.startsWith("/api/users")
+                || path.startsWith("/swagger-ui")
+                || path.startsWith("/v3/api-docs")
+                || path.startsWith("/webjars")
+                || path.startsWith("/actuator");
     }
 
     private Mono<Void> onError(ServerWebExchange exchange, String err, HttpStatus httpStatus) {

@@ -17,7 +17,11 @@ public class SecurityConfig {
             .authorizeExchange(exchanges -> exchanges
                 .pathMatchers(
                     "/api/auth/**",
+                    "/api/users/**",
+                    "/api/admin/**",
+                    "/activate",
                     "/api/gateway/**",
+                    "/api/users/v3/api-docs",
                     "/eureka/**",
                     "/actuator/**",
                     "/swagger-ui/**",

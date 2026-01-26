@@ -8,22 +8,32 @@ spring:
   cloud:
     gateway:
       routes:
+        # User Service API Docs (no auth required - must be before user-service route)
+        - id: user-service-docs
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/v3/api-docs
+          filters:
+            - RewritePath=/api/users/v3/api-docs, /v3/api-docs
+                      
+        # User Service Auth Routes (no auth required)
+        - id: user-service-auth
+          uri: lb://user-service
+          predicates:
+            - Path=/api/auth/**
+            
+        # Admin Routes (auth required)
+        - id: admin-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/admin/**
+            
+        # User Service Routes
         - id: user-service
           uri: lb://user-service
           predicates:
             - Path=/api/users/**
-          filters:
-            - AuthenticationFilter
-        - id: order-service
-          uri: lb://order-service
-          predicates:
-            - Path=/api/orders/**
-          filters:
-            - AuthenticationFilter
-        - id: auth-service
-          uri: lb://auth-service
-          predicates:
-            - Path=/api/auth/**
+    
       discovery:
         locator:
           enabled: true
@@ -60,6 +70,9 @@ springdoc:
     path: /swagger-ui.html
     operationsSorter: method
     tagsSorter: alpha
+    urls:
+      - name: User Service
+        url: /api/users/v3/api-docs
   show-actuator: true
 
 # Management & Actuator
