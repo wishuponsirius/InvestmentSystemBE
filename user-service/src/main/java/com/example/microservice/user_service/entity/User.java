@@ -43,7 +43,7 @@ public class User {
     private LocalDateTime activationTokenExpiry;
 
     @Column(name = "role", nullable = false, length = 50)
-    private String role = "USER";
+    private String role;
 
     @CreationTimestamp
     @Column(name = "create_date", nullable = false, updatable = false)
@@ -53,4 +53,6 @@ public class User {
     @Column(name = "update_date")
     private LocalDateTime updateDate;
 
+    @Column(name = "is_deleted", nullable = false)
+    private Boolean isDeleted = false;
 }

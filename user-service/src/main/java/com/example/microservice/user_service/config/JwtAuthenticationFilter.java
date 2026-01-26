@@ -48,14 +48,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 UserDetails userDetails = userDetailsService.loadUserByUsername(userEmail);
 
                 if (jwtUtil.validateToken(jwt, userDetails.getUsername())) {
+                    String userId = jwtUtil.extractUserId(jwt).toString();
+                    log.debug("User authorities: {}", userDetails.getAuthorities());
                     UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                            userDetails,
+                            userId,
                             null,
                             userDetails.getAuthorities()
                     );
                     authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                     SecurityContextHolder.getContext().setAuthentication(authToken);
-                    log.debug("User authenticated: {}", userEmail);
+                    log.debug("User authenticated: {} with userId: {} and authorities: {}", userEmail, userId, userDetails.getAuthorities());
                 }
             }
         } catch (ExpiredJwtException e) {

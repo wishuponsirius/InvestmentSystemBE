@@ -1,4 +1,4 @@
-package com.example.microservice.user_service.dto;
+package com.example.microservice.user_service.dto.Request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

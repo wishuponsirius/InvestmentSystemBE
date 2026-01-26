@@ -1,10 +1,10 @@
 package com.example.microservice.user_service.controller;
 
-import com.example.microservice.user_service.dto.ApiResponse;
-import com.example.microservice.user_service.dto.LoginRequest;
-import com.example.microservice.user_service.dto.LoginResponse;
-import com.example.microservice.user_service.dto.RegisterRequest;
-import com.example.microservice.user_service.dto.RegisterResponse;
+import com.example.microservice.user_service.dto.Request.LoginRequest;
+import com.example.microservice.user_service.dto.Request.RegisterRequest;
+import com.example.microservice.user_service.dto.Response.ApiResponse;
+import com.example.microservice.user_service.dto.Response.LoginResponse;
+import com.example.microservice.user_service.dto.Response.RegisterResponse;
 import com.example.microservice.user_service.entity.User;
 import com.example.microservice.user_service.service.impl.AuthServiceImpl;
 

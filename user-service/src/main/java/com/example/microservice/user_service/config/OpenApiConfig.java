@@ -38,9 +38,6 @@ public class OpenApiConfig {
                                 .url("https://www.apache.org/licenses/LICENSE-2.0.html")))
                 .servers(List.of(
                         new Server()
-                                .url("http://localhost:" + serverPort)
-                                .description("Local User Service"),
-                        new Server()
                                 .url("http://localhost:8080")
                                 .description("Via API Gateway")))
                 .addSecurityItem(new SecurityRequirement().addList(securitySchemeName))

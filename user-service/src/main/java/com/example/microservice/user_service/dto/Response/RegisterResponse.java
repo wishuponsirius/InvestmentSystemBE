@@ -1,4 +1,4 @@
-package com.example.microservice.user_service.dto;
+package com.example.microservice.user_service.dto.Response;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

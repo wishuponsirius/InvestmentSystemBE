@@ -164,4 +164,83 @@ public class EmailServiceImpl {
                 </html>
                 """.formatted(resetLink, resetLink);
     }
+
+    @Async
+    public void sendAccountCredentialsEmail(String toEmail, String orgName, String temporaryPassword) {
+        try {
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+
+            helper.setFrom(fromEmail);
+            helper.setTo(toEmail);
+            helper.setSubject("Your Investment System Account Has Been Created");
+
+            String htmlContent = buildAccountCredentialsEmailContent(orgName, toEmail, temporaryPassword);
+            helper.setText(htmlContent, true);
+
+            mailSender.send(message);
+            log.info("Account credentials email sent successfully to: {}", toEmail);
+
+        } catch (MessagingException e) {
+            log.error("Failed to send account credentials email to: {}", toEmail, e);
+            throw new RuntimeException("Failed to send account credentials email", e);
+        }
+    }
+
+    private String buildAccountCredentialsEmailContent(String orgName, String email, String temporaryPassword) {
+        return """
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <style>
+                        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                        .header { background-color: #2196F3; color: white; padding: 20px; text-align: center; }
+                        .content { background-color: #f9f9f9; padding: 30px; }
+                        .credentials { 
+                            background-color: white; 
+                            border-left: 4px solid #2196F3; 
+                            padding: 15px; 
+                            margin: 20px 0;
+                        }
+                        .footer { text-align: center; padding: 20px; color: #666; font-size: 12px; }
+                        .warning { 
+                            background-color: #fff3cd; 
+                            border-left: 4px solid #ffc107; 
+                            padding: 10px; 
+                            margin: 20px 0;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="container">
+                        <div class="header">
+                            <h1>Welcome to Investment System!</h1>
+                        </div>
+                        <div class="content">
+                            <h2>Hello %s,</h2>
+                            <p>An administrator has created an account for you on the Investment System. Below are your login credentials:</p>
+                            <div class="credentials">
+                                <p><strong>Email:</strong> %s</p>
+                                <p><strong>Temporary Password:</strong> <code style="background-color: #f0f0f0; padding: 2px 6px; border-radius: 3px;">%s</code></p>
+                            </div>
+                            <div class="warning">
+                                <p><strong>⚠️ Important Security Notice:</strong></p>
+                                <ul>
+                                    <li>This is a temporary password</li>
+                                    <li>Please change your password after your first login</li>
+                                    <li>Do not share your password with anyone</li>
+                                </ul>
+                            </div>
+                            <p>You can now log in to your account using these credentials.</p>
+                            <p>If you have any questions or did not expect to receive this email, please contact your administrator.</p>
+                        </div>
+                        <div class="footer">
+                            <p>&copy; 2026 Investment System. All rights reserved.</p>
+                        </div>
+                    </div>
+                </body>
+                </html>
+                """.formatted(orgName, email, temporaryPassword);
+    }
 }

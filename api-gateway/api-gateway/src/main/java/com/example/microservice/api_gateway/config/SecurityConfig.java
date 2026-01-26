@@ -16,9 +16,9 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .authorizeExchange(exchanges -> exchanges
                 .pathMatchers(
-                    "/api/api/auth/**",
                     "/api/auth/**",
                     "/api/users/**",
+                    "/api/admin/**",
                     "/activate",
                     "/api/gateway/**",
                     "/api/users/v3/api-docs",

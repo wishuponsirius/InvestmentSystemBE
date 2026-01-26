@@ -1,4 +1,4 @@
-package com.example.microservice.user_service.dto;
+package com.example.microservice.user_service.dto.Response;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -17,22 +17,11 @@ import org.springframework.cglib.core.Local;
 public class LoginResponse {
 
     private String token;
-    private String type = "Bearer";
     private UUID id;
     private String email;
     private String orgName;
     private String role;
     private LocalDate createDate;
     private LocalDate updateDate;
-
-    public LoginResponse(String token, UUID id, String email, String orgName, String role, LocalDate createDate, LocalDate updateDate) {
-        this.token = token;
-        this.id = id;
-        this.email = email;
-        this.orgName = orgName;
-        this.role = role;
-        this.createDate = createDate;
-        this.updateDate = updateDate;
-    }
 
 }

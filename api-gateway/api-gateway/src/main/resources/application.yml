@@ -22,6 +22,12 @@ spring:
           predicates:
             - Path=/api/auth/**
             
+        # Admin Routes (auth required)
+        - id: admin-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/admin/**
+            
         # User Service Routes
         - id: user-service
           uri: lb://user-service

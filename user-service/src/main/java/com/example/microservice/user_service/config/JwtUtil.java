@@ -28,6 +28,12 @@ public class JwtUtil {
         return extractClaim(token, Claims::getSubject);
     }
 
+    public UUID extractUserId(String token) {
+        Claims claims = extractAllClaims(token);
+        String userIdString = claims.get("userId", String.class);
+        return UUID.fromString(userIdString);
+    }
+
     public Date extractExpiration(String token) {
         return extractClaim(token, Claims::getExpiration);
     }
