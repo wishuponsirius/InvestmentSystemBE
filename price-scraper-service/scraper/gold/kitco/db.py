@@ -2,7 +2,6 @@ from dotenv import load_dotenv
 from pathlib import Path
 import os
 import requests
-import time
 from datetime import datetime, timedelta, timezone
 
 
@@ -44,7 +43,7 @@ ASSET_ID_SILVER = 2
 SOURCE_ID_KITCO = 2
 REGION_ID_GLOBAL = 8
 UNIT_OUNCE = 2
-CURRENCY_VND = "USD"
+CURRENCY_USD = "USD"
 METAL_TO_ASSET_ID = {
     "gold": ASSET_ID_GOLD,
     "silver": ASSET_ID_SILVER,
@@ -81,7 +80,6 @@ def kitco_data_to_rows(data):
 
 def insert_market_prices(rows):
     payload = []
-    now = int(time.time())
 
     for row in rows:
         payload.append({
@@ -89,10 +87,10 @@ def insert_market_prices(rows):
             "source_id": SOURCE_ID_KITCO,
             "region_id": REGION_ID_GLOBAL,
             "unit_id": UNIT_OUNCE,
-            "currency_code": CURRENCY_VND,
+            "currency_code": CURRENCY_USD,
             "buy_price": row["bid"],          
             "sell_price": row["ask"],       
-            "timestamp": row.get("timestamp", now)  
+            "timestamp": row.get("timestamp", datetime.now(tz=VN_TZ).isoformat())
         })
 
     if not payload:
